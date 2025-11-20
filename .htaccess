@@ -1,0 +1,27 @@
+# Configuración Apache para el Sistema de Gestión de Préstamos
+
+# Habilitar rewrite engine
+RewriteEngine On
+
+# Prevenir acceso directo a archivos sensibles
+<FilesMatch "^(config|models|database)">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Configuración de errores (opcional)
+# ErrorDocument 404 /404.php
+# ErrorDocument 500 /500.php
+
+# Configuración de charset
+AddDefaultCharset UTF-8
+
+# Prevenir listado de directorios
+Options -Indexes
+
+# Proteger archivos de configuración
+<FilesMatch "\.(htaccess|htpasswd|ini|log|sql)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
